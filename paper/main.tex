@@ -1,0 +1,406 @@
+\documentclass{amsart}
+
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+% \usepackage{microtype}
+
+% \setlength{\textwidth}{\paperwidth}
+% \addtolength{\textwidth}{-2in}
+% \calclayout
+
+\usepackage[margin=1.25in]{geometry}
+
+\usepackage{biblatex}
+\bibliography{references}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture} 
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem{note}[thm]{Note}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbf{R}}
+
+\title{Generalisations of the Problem of Derangements}
+\author{Siddharth Shah}
+\date{January 29, 2025}
+
+\begin{document}
+
+\begin{abstract}
+We investigate two distinct generalisations of the problem of derangements first posed by Pierre Remond de Montmort. The first generalisation asks the number of permutations on $n$ elements in which the length of the smallest cycle of the permutation is at least $k$. We prove an extension of the well-known recurrence relation for derangements over all $k$, and reproduce similar results to $\lim_{n\to\infty}\frac{n!}{!n}=e$ for other values of $k$. The second generalisation lifts the constraint of bijectivity: we consider not just permutations but all endofunctions, and what happens as they are iterated. A closed form is proven for the number of such functions on $n$ elements which result in a range of $k$ elements after being repeatedly applied. The previous two results are then combined to give an expression for the number of endofunctions which have a given length of their smallest cycle.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+\listoftables
+
+\pagebreak
+
+\section{Introduction}
+
+A ``derangement'' is a permutation of a set that has no fixed points. Let $D_n$ denote the number of derangements of a set of size $n$. By applying the inclusion-exclusion principle to the $n$ sets of permutations each having the $k^\text{th}$ element as a fixed point (with $1\leq k\leq n$), we obtain that
+\begin{equation}\begin{aligned}
+D_n &= n! - \sum_{k=1}^n(-1)^{k+1}\binom{n}{k}(n-k)! \\
+&= n! - n!\sum_{k=1}^n\frac{(-1)^{k+1}}{k!} \\
+&= n!\sum_{k=0}^n\frac{(-1)^{k}}{k!}
+\end{aligned}\end{equation}
+Consider the ratio $\lim_{n\to\infty}\frac{D_n}{n!}$. Then by our formula for $D_n$, and considering the Taylor expansion for $e^x$,
+\begin{equation}\begin{aligned}
+\lim_{n\to\infty}\frac{D_n}{n!} = \sum_{k=0}^n\frac{(-1)^{k}}{k!} = e^{-1}
+\end{aligned}\end{equation}
+We will show similar ratios for the generalisations subsequently. Now consider the permutation function $f:S\to S$ with $S={1,2,\dots,n}$, and let $f^m$ represent $f$ iterated $m$ times. $1$ is mapped to some $f(1) \neq 1$. 
+
+The first case is that $f(1)$ is mapped back to $1$. This creates a $2$-cycle and reduces the problem to the number of permutations of $n-2$ elements with no fixed points, which is $D_{n-2}$. 
+
+The second case is that $f(1)$ is mapped to some $f^2(1) \neq f(1)$. Then we can unify $1$ and $f(1)$ as a single element. This doesn't change the number of such functions, because only one element can map to $1$ and $f(1)$ can only map to one element, so we construct the new element $x$ to replace these two with the element mapping to $1$ now mapping to $x$, and the element that $f(1)$ previously mapped to now mapping to $x$. $x$ cannot map to itself because that would be equivalent to $f(1)$ mapping back to $1$, which is ruled out by our case assumption. So now we have $n-1$ elements which all cannot map to themselves, and this is equivalent to $D_{n-1}$.
+
+In both cases, we have $n-1$ choices for the element to which $1$ is mapped. So we obtain the recurrence relation
+\begin{equation}
+D_n = (n-1)(D_{n-1} + D_{n-2})
+\end{equation}
+We will prove a more general recurrence relation for the first generalisation, of which this is a special case.
+
+\section{Permutations}
+
+A cycle of a permutation is a subset of it for which successive application of the permutation would take each object successively through the positions of all the other objects. We define $D_{n,k}$ to be the number of permutations on $n$ elements with a minimum cycle length of at least $k$. 
+
+\subsection{Recurrence Relations}
+
+We have already seen recurrence relations for $k\in\{1,2\}$, namely $D_{n,1} = n\cdot D_{n-1,1}$ and $D_{n,2} = (n-1)\cdot D_{n-1,2} + (n-1)\cdot D_{n-2,2}$. Firstly, we will consider the case where $k=3$.
+\begin{lem}
+$D_{n,3} = (n-1)\cdot D_{n-1,3} + (n-1)(n-2)\cdot D_{n-3,3}$.
+\end{lem}
+\begin{proof}
+We will split the task of counting these derangements into cases again. As before, we will firstly consider to where $f(1)$ is mapped. It is not possible that $f(1)$ is mapped back to $1$ because that would create a $2$-cycle and we are considering permutations with minimum cycle length of $3$ here. So $f^2(1) \neq 1$. Then we have two cases for where $f^2(1)$ is mapped. Either it is mapped to $1$ or it is mapped to some element other than $1$.
+
+Consider the first case: that $f^2(1)$ is mapped to $1$. Then a $3$-cycle is created, and the problem is reduced to $D_{n-3,3}$ for the rest of the elements. To see why this is the case, consider the functional graph representing the permutation function: the $3$-cycle is not connected to the rest of the graph, so we can consider them to be two separate graphs when counting them, and multiply the possibilities for each. In the $3$-cycle, there are $(n-1)$ choices for $f(1)$ and $(n-2)$ choices for $f^2(1)$. This means there are a total of $(n-1)(n-2)$ possible such $3$-cycles, and there are $D_{n-3,3}$ possibilities for the rest of the graph, so there is a total of $(n-1)(n-2)\cdot D_{n-3,3}$ derangements for this case.
+
+Now consider the second case: $f^2(1)$ is mapped to some element other than $1$. Then, we can unify $1$ and $f(1)$ because of the previously described process of reassigning the incoming edge of $1$ and the outgoing edge of $f(1)$ to the unified element $x$. This reduces the case to $D_{n-1,3}$ as there is one fewer element. There are $(n-1)$ choices for $f(1)$, so there are a total of $(n-1)\cdot D_{n-1,3}$ possibilities in this case.
+
+Thus, in total there are $(n-1)\cdot D_{n-1,3} + (n-1)(n-2)\cdot D_{n-3,3}$ permutations on $n$ elements with minimum cycle length of at least $3$.
+\end{proof}
+\begin{thm}
+$D_{n,k} = (n-1)\cdot D_{n-1,k} + (n-1)_{k-1}\cdot D_{n-k,k}$ where $(x)_n$ is the falling factorial, $(x)_n = x(x-1)(x-2)\cdots(x-n+1)$.
+\end{thm}
+
+\begin{proof}
+We aim to count the number of permutations of $n$ elements with a minimum cycle length of at least $k$, denoted $D_{n,k}$. As before, we split into two cases based on to where $f^{k-1}(1)$ is mapped, as in the previous proofs.
+
+The first case is that $f^{k-1}(1)$ is mapped to $1$, creating a cycle of length $k$. By the same argument as in Lemma 2.2, this cycle is independent of the rest of the permutation. Once we have chosen the element $1$ to be in the cycle, there are $(n-1)_{k-1}$ (or $\binom{n-1}{k-1} \cdot (k-1)!$) ways to choose the other $k-1$ elements in this cycle. The remaining $n-k$ elements must form a permutation in which every cycle has length at least $k$. The number of such permutations is $D_{n-k,k}$. Therefore, the total contribution from this case is 
+\begin{equation}
+(n-1)_{k-1} \cdot D_{n-k,k}.
+\end{equation}
+The second case is that $f^{k-1}(1)$ is mapped to some element that has not yet been seen in the sequence $1,f(1),f^2(1),\dots,f^{k-2}(1)$. Then just as before, we can unify $1$ and $f(1)$ by reassigning both the incoming edge of $1$ and the outgoing edge of $f(1)$ to the new unified element $x$. This is then equivalent to the case $D_{n-1,k}$, and there were $n-1$ choices for $f(1)$, so this leaves us with a total contribution from this case of
+\begin{equation}
+(n-1) \cdot D_{n-1,k}.
+\end{equation}
+Combining the contributions from both cases, we obtain the recurrence relation:
+\begin{equation}
+D_{n,k} = (n-1)\cdot D_{n-1,k} + (n-1)_{k-1} \cdot D_{n-k,k}.
+\end{equation}
+\end{proof}
+This closed form is potentially interesting because it contains the falling factorial, which has the following relation (see \cite{janardan_stirlings_1978}) to the Stirling numbers of the second kind:
+\begin{equation}
+\sum_{k=0}^n S(n,k) \cdot (x)_k = x^n
+\end{equation}
+This is interesting because both the Stirling numbers and this generalisation of the derangements solve a similar problem: the number of ways to partition a set subject to a certain condition. For the Stirling numbers, the restriction is on the number of sets; whereas for derangements, the restriction is on the size of the smallest set, when we consider the cycle decomposition. This problem of derangements is more similar to the Stirling numbers of the first kind due to the additional complications that result from the cycle decomposition having additional structure as compared to a partition of a set.
+
+\subsection{Asymptotic Ratios}
+
+We have already shown that $\lim_{n\to\infty}\frac{D_{n,2}}{D_{n,1}}=e^{-1}$ (note that $D_{n,1}$ is just $n!$). We will now aim to show similar asymptotic ratios for our generalisation of derangements. Using our recurrence relations, we can calculate the first few terms of the sequences $D_{n,1}, D_{n,2}, D_{n,3} \dots$, in order to conjecture some ratios.
+\begin{table}[]
+\caption{$D_{n,k}$, the number of permutations on $n$ elements with the length of the smallest cycle $\geq k$.}
+
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{$n$} & \multicolumn{1}{l}{$D_{n,1}$} & \multicolumn{1}{l}{$D_{n,2}$} & \multicolumn{1}{l}{$D_{n,3}$} & \multicolumn{1}{l}{$D_{n,4}$} & \multicolumn{1}{l}{$D_{n,5}$} \\ \midrule
+\multicolumn{1}{r|}{0} & 1 & 1 & 1 & 1 & 1 \\
+\multicolumn{1}{r|}{1} & 1 & 0 & 0 & 0 & 0 \\
+\multicolumn{1}{r|}{2} & 2 & 1 & 0 & 0 & 0 \\
+\multicolumn{1}{r|}{3} & 6 & 2 & 2 & 0 & 0 \\
+\multicolumn{1}{r|}{4} & 24 & 9 & 6 & 6 & 0 \\
+\multicolumn{1}{r|}{5} & 120 & 44 & 24 & 24 & 24 \\
+\multicolumn{1}{r|}{6} & 720 & 265 & 160 & 120 & 120 \\
+\multicolumn{1}{r|}{7} & 5040 & 1854 & 1140 & 720 & 720 \\
+\multicolumn{1}{r|}{8} & 40320 & 14833 & 8988 & 6300 & 5040 \\
+\multicolumn{1}{r|}{9} & 362880 & 133496 & 80864 & 58464 & 40320 \\ \bottomrule
+\end{tabular}
+\end{table}
+Given that we first considered $\frac{D_{n,2}}{D_{n,1}}$, it seems sensible to now consider the probabilities of other derangement sequences, which are given by dividing by $D_{n,1}=n!$.
+\begin{table}[H]
+\begin{tabular}{@{}c|lllll@{}}
+\toprule
+\multicolumn{1}{r}{n} & $D_{n,1}/D_{n,1}$ & $D_{n,2}/D_{n,1}$ & $D_{n,3}/D_{n,1}$ & $D_{n,4}/D_{n,1}$ & $D_{n,5}/D_{n,1}$ \\ \midrule
+20 & 1.0000000000 & 0.3678798964 & 0.2231304205 & 0.1598799786 & 0.1245234083 \\ \bottomrule
+\end{tabular}
+\end{table}
+It seems reasonable that these ratios would also be of the form $e^x$, as the original ratio $\lim_{n\to\infty}\frac{D_{n,2}}{D_{n,1}}$ was $e^{-1}$. As such, we can take the natural logarithm of each value and use a continued fraction method to find the simplest rational approximation within some small tolerance. Doing so yields the following results for what these ratios might approach as $n\to \infty$:
+\begin{table}[H]
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$D_{n,1}/D_{n,1}$ & $D_{n,2}/D_{n,1}$ & $D_{n,3}/D_{n,1}$ & $D_{n,4}/D_{n,1}$ & $D_{n,5}/D_{n,1}$ \\ \midrule
+$e^{-\frac{0}{1}}$ & $e^{-\frac{1}{1}}$ & $e^{-\frac{3}{2}}$ & $e^{-\frac{11}{6}}$ & $e^{-\frac{25}{12}}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+One might notice that the exponents seem to be the negatives of the harmonic numbers, which are the sums of the reciprocals. Given that the exponents add when we multiply, and that we are dealing with ratios, this suggests that it might be useful to consider the ratios between consecutive sequences, as there seems to be a compounding effect at play. We conjecture based on the definition of the harmonic numbers that these ratios will be $e$ raised to the power of the negative reciprocals. By applying the same method as earlier, we obtain these results:
+\begin{table}[H]
+\begin{tabular}{@{}llll@{}}
+\toprule
+$D_{n,2}/D_{n,1}$ & $D_{n,3}/D_{n,2}$ & $D_{n,4}/D_{n,3}$ & $D_{n,5}/D_{n,4}$ \\ \midrule
+$e^{-\frac{1}{1}}$ & $e^{-\frac{1}{2}}$ & $e^{-\frac{1}{3}}$ & $e^{-\frac{1}{4}}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+In order to prove these results, we will turn to generating functions, and exponential generating functions more specifically, presenting a simplified form of a method alluded to in \cite{wilf_generating_1999} pages 105, 176. The exponential generating function (EGF) associated with a counting problem for a structure is defined \cite{haiman_notitle_nodate} to be
+\begin{equation}F(x) = \sum_{n=0}^\infty f(n)\frac{x^n}{n!}\end{equation}
+where $f(n)$ is the number of structures on an $n$-element set. Here, our structure is a permutation with a given smallest cycle length. We are to structure the set by arranging it into some order. Alternatively, we could think of the structuring as arranging the elements into ordered blocks subject to certain further conditions, such that they constitute a cycle decomposition which is equivalent to exactly one permutation, making the problem seem more akin to partitioning. 
+\begin{lem}\label{lma_cycle}
+The EGF for a permutation consisting of a single cycle of length $k$ is $C_k(x) = \frac{x^k}{k}$.
+\end{lem}
+\begin{proof}
+The number of permutations of a single cycle of length $k$ is $(k-1)!$, because we start the cycle from $1$ arbitrarily, then each subsequent element has $k-1,k-2,\dots,1$ possibilities. A cycle of length $k$ therefore has an EGF of
+\begin{equation}C_k(x) = (k-1)! \cdot \frac{x^k}{k!} = \frac{x^k}{k}\end{equation}
+\end{proof}
+\begin{cor}
+The EGF for a permutation consisting of a single cycle of length $k$ or greater is $T_k(x) = \sum_{n\geq k}\frac{x^n}{n}$.
+\end{cor}
+\begin{proof}
+By Lemma \ref{lma_cycle}, and by the Addition Principle for EGFs (which states that $F(x) = G(x)+H(x)$ counts $f$-structures which are the disjoint union of the sets of $g$-structures and $h$-structures), the result follows immediately.
+\end{proof}
+\begin{lem}
+The EGF for a set is $S(x) = e^x$.
+\end{lem}
+\begin{proof}
+There is exactly $1$ way to impose the structure of a set (no additional structure) on a set of size $n$, so we are looking for an EGF for the sequence $1,1,\dots,1$. By the Taylor expansion,
+\begin{equation}S(x) = \sum_{n=0}^\infty \frac{x^n}{n!} = e^x\end{equation}\end{proof}
+\begin{definition}[\cite{haiman_notitle_nodate}]
+    Let \( g \) and \( h \) be types of structures, with no \( h \)-structures on the empty set. A composite \( (g \circ h) \)-structure on a set \( A \) consists of
+    \begin{enumerate}
+        \item a partition of \( A \) into blocks,
+        \item \( h \)-structures independently chosen on each block, and
+        \item a \( g \)-structure on the set of blocks, chosen independently from the \( h \)-structures.
+    \end{enumerate}
+\end{definition}
+\begin{lem}[Composition Principle, \cite{haiman_notitle_nodate}]
+If the exponential generating functions for \( g \)-structures and \( h \)-structures are \( G(x) \) and \( H(x) \), respectively, with \( H(0) = 0 \), then the EGF for composite \( g \circ h \)-structures is given by $G(H(x))$.
+\end{lem}
+\begin{thm}\label{eq3}
+The EGF for the number of permutations on $n$ elements with all cycle lengths $k$ or greater is
+$F_k(x) = \exp\left({\sum_{n\geq k}\frac{x^n}{n}}\right)$.
+\end{thm}
+\begin{proof}
+Any permutation on a finite set can be expressed as a product of a finite number of pairwise-disjoint cycles. These ``blocks'' of cycles constitute the cycle decomposition. So, in the terms of the Composition Principle, the cycles with a given minimum length are $t$-structures which are imposed on each block, and the sets of size $n$ are trivial $s$-structures imposed upon the set of blocks. Since $S(x)=e^x$ and $T(x) = \sum_{n\geq k}\frac{x^n}{n}$, we have
+\begin{equation}F_k(x) = S(T_k(x)) = \exp\left({\sum_{n\geq k}\frac{x^n}{n}}\right)\end{equation}
+\end{proof}
+
+\begin{thm}
+$\lim_{n\to\infty}\frac{D_{n,k}}{n!} = e^{-H_{k-1}}$ with $H_k$ being $k^\text{th}$ harmonic number, $\sum_{i=1}^k \frac{1}{k}$.
+\end{thm}
+
+\begin{proof}
+By Theorem \ref{eq3}, the EGF for $D_{n,k}$ is given by
+\begin{equation}
+\begin{aligned}
+F_k(x) &= \exp\left({\sum_{n\geq k}\frac{x^n}{n}}\right)\\
+&= \exp\left(\ln{\frac{1}{1-x} - \sum_{1\leq n< k}}\frac{x^n}{n}\right)\\
+&= \frac{1}{1-x}\cdot \exp{(-x-\frac{x^2}{2}-\frac{x^3}{3}-\dots-\frac{x^{k-1}}{k-1})}
+\end{aligned}
+\end{equation}
+In order to continue, we will rely upon some results in complex analysis, so consider $x$ in $F_k(x)$ to be a complex variable. Since $\exp(x)$ is an entire function (and so, crucially, it is defined on all complex numbers), it contributes no singularities, and therefore no poles, to $F_k(x)$. Therefore, the only singularity of $F_k(x)$ is a pole at $x=1$, given by $\frac{1}{1-x}$. For reasons explained in \cite{wilf_generating_1999} pages 177, 49 (specifically Theorem 2.4.3), the behaviour of $F_k$ around its pole that is closest to the origin provides a good approximation of its asymptotic behaviour. Again, the $\exp(-x-\dots)$ factor contributes no singularities, so we can directly substitute $x=1$ there, and are left with $\frac{1}{1-x}\cdot \exp(-H_{k-1})$. Noting that each term in an EGF is divided by $n!$ (as opposed to an ordinary generating function), we can extract the coefficients using our asymptotic approximation as follows:
+\begin{equation}
+\lim_{n\to\infty}\frac{D_{n,k}}{n!}=e^{-H_{k-1}}
+\end{equation}
+\end{proof}
+
+Note that we obtain a slightly different result to \cite{wilf_generating_1999} because we consider permutations with the shortest cycle having length $\geq k$ rather than just $>k$.
+
+\section{Endofunctions}
+
+Instead of a permutation, we now consider any endofunction $f:\{1,2,\dots,n\}\to \{1,2,\dots,n\}$, which is not necessarily bijective.
+
+\subsection{Range under Iteration}
+
+At first, we are interested in the behaviour of the sequence of functions $f,f^2,\dots,f^{m-1},f^m$. We pose the following question: for how many endofunctions $f$ is it true that as $m \to \infty$, the range of $f^m$ has exactly $k$ elements? By computer, we calculate some values of $T_{n,k}$, the number of endofunctions which eventually ``collapse'' the range to exactly $k$ elements, in Table 2.
+
+\begin{table}[]
+\caption{$T_{n,k}$, the number of endofunctions on $n$ elements where the range size tends to $k$ as iterated.}
+
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & $k=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\ \midrule
+\multicolumn{1}{r|}{$n=1$} & 1 &  &  &  &  &  &  \\
+\multicolumn{1}{r|}{$2$} & 2 & 2 &  &  &  &  &  \\
+\multicolumn{1}{r|}{$3$} & 9 & 12 & 6 &  &  &  &  \\
+\multicolumn{1}{r|}{$4$} & 64 & 96 & 72 & 24 &  &  &  \\
+\multicolumn{1}{r|}{$5$} & 625 & 1000 & 900 & 480 & 120 &  &  \\
+\multicolumn{1}{r|}{$6$} & 7776 & 12960 & 12960 & 8640 & 3600 & 720 &  \\
+\multicolumn{1}{r|}{$7$} & 117649 & 201684 & 216090 & 164640 & 88200 & 30240 & 5040 \\ \bottomrule
+\end{tabular}
+\end{table}
+One might notice that the first column ($k=1$) appears to be $n$ multiplied by the number of labelled trees on the $n$ nodes, which has a closed form of $n^{n-2}$ as given by Cayley's formula (see \cite{aigner_proofs_2018} chapter 32). In fact this result holds true, since in a rooted tree, each node except the root has exactly one parent. We direct each edge towards the root (there is only one path to the root from any node as it is a tree). Then we add a self-loop to the root. There is a unique way to do this, and it produces a functional graph (a graph in which every node has outdegree $1$). In this functional graph, every element, after some number of iterations, must by definition be mapped to the root, and so the range collapses to exactly $1$ element. Since all steps taken to transform the rooted labelled tree into a functional graph were unique, there is a bijection between rooted labelled trees and endofunctions whose range has exactly $1$ element after being iterated $m$ times as $m\to\infty$. Since we have $n$ elements to choose the root from in a labelled tree, there are $n\cdot n^{n-2} = n^{n-1}$ such functions.
+
+More generally, we can take a similar approach. For $k\geq2$, by our bijection, the functional graph is equivalent to not a tree but a labelled forest. The generalisation of Cayley's formula to labelled forests (see the third method in \cite{aigner_proofs_2018}, chapter 32, of Riordan and R\'{e}nyi) gives the number of labelled forests on $n$ nodes with $k$ connected components as $k\cdot n^{n-k-1}$. However, since we are dealing with a forest of rooted trees, we must choose $k$ nodes to be roots, and this can be done in $\binom{n}{k}$ ways. Each root node is mapped to another root node (or itself) as the restriction of the endofunction to the root nodes should be a permutation, so we multiply by $k!$, the number of permutations on the $k$ root nodes. If we let $T_{n,k}$ be the number of endofunctions which eventually ``collapse'' the range to exactly $k$ elements, then we have $T_{n,k} = \binom{n}{k} \cdot k! \cdot k \cdot n^{n-k-1} = (n)_{k}\cdot k \cdot n^{n-k-1}$.
+
+\subsection{Shortest Cycle Length}
+
+Now, we turn to cycle lengths again. Consider the functional graph of $f:S\to S$. In any component of this graph, since each node has an outdegree of exactly $1$, there are the same number of nodes as edges, and so there is precisely $1$ directed cycle. Let $C\subseteq S$ be the union of the vertex sets of these cycles. $C$ is then the unique maximal subset of $S$ such that $\left.f\right|_C$, the restriction of $f$ onto $C$, is bijective (and is therefore a permutation). We aim to find the number of endofunctions $f$ on $n$ elements for which the length of the shortest cycle of the permutation $\left.f\right|_A$ is exactly $k$. By computer, we calculate some values of $L_{n,k}$, the number of endofunctions with the smallest cycle being of a given length, in Table 3.
+
+\begin{table}[]
+\caption{$L_{n,k}$, the number of endofunctions on $n$ elements with the smallest cycle being of length $k$.}
+
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & $k=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\ \midrule
+\multicolumn{1}{r|}{$n=1$} & 1 &  &  &  &  &  &  \\
+\multicolumn{1}{r|}{$2$} & 3 & 1 &  &  &  &  &  \\
+\multicolumn{1}{r|}{$3$} & 19 & 6 & 2 &  &  &  &  \\
+\multicolumn{1}{r|}{$4$} & 175 & 51 & 24 & 6 &  &  &  \\
+\multicolumn{1}{r|}{$5$} & 2101 & 580 & 300 & 120 & 24 &  &  \\
+\multicolumn{1}{r|}{$6$} & 31031 & 8265 & 4360 & 2160 & 720 & 120 &  \\
+\multicolumn{1}{r|}{$7$} & 543607 & 141246 & 74130 & 41160 & 17640 & 5040 & 720 \\ \bottomrule
+\end{tabular}
+\end{table}
+\begin{lem}
+$L_{n,1} = n^n - (n-1)^n$
+\end{lem}
+\begin{proof}
+$L_{n,1}$ is the number of functions on $n$ elements with a fixed point, as it has a $1$-cycle. The number of functions with no fixed point is $(n-1)^n$ as each of the $n$ elements can be mapped to any of the $(n-1)$ which are not itself. The total number of functions on $n$ elements is $n^n$, therefore $L_{n,1} = n^n - (n-1)^n$.
+\end{proof}
+\begin{lem}
+$L_{n,n} = (n-1)!$
+\end{lem}
+\begin{proof}
+If there is a cycle of length $n$ contained within function on $n$ elements, then the cycle encompasses all of the elements, and so the function is just a cyclic permutation on $n$ elements, of which there are $(n-1)!$.
+\end{proof}
+Before we proceed, it is important to notice a discrepancy between our generalisations for the problems we have presented so far. For derangements, we considered the number of permutations with the length of the smallest cycle being \textit{at least} $k$. However, for "Range under Iteration", we considered the number of endofunctions for which the range under iteration tends to \textit{exactly}, as opposed to \textit{at least}, $k$ elements. Since we intend to combine these two results in the proof for the next claim, it is important to take note of this distinction. As such, we produce below a new table $E_{n,k} = D_{n,k}-D_{n,k+1}$. This means that $E_{n,k}$ gives the number of permutations on $n$ elements for which the length of the smallest cycle is exactly $k$.
+\begin{table}[]
+\caption{$E_{n,k}$, the number of permutations on $n$ elements with the smallest cycle being of length $k$.}
+
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & $k=1$ & $2$ & $3$ & $4$ & $5$ \\ \midrule
+\multicolumn{1}{r|}{$n=0$} & 0 & 0 & 0 & 0 & 0 \\
+\multicolumn{1}{r|}{$1$} & 1 & 0 & 0 & 0 & 0 \\
+\multicolumn{1}{r|}{$2$} & 1 & 1 & 0 & 0 & 0 \\
+\multicolumn{1}{r|}{$3$} & 4 & 0 & 2 & 0 & 0 \\
+\multicolumn{1}{r|}{$4$} & 15 & 3 & 0 & 6 & 0 \\
+\multicolumn{1}{r|}{$5$} & 76 & 20 & 0 & 0 & 24 \\
+\multicolumn{1}{r|}{$6$} & 455 & 105 & 40 & 0 & 0 \\
+\multicolumn{1}{r|}{$7$} & 3186 & 714 & 420 & 0 & 0 \\
+\multicolumn{1}{r|}{$8$} & 25487 & 5845 & 2688 & 1260 & 0 \\
+\multicolumn{1}{r|}{$9$} & 229384 & 52632 & 22400 & 18144 & 0 \\ \bottomrule
+\end{tabular}
+\end{table}
+\begin{thm}
+$L_{n,k} = \sum_{i=k}^n \left(\frac{1}{i!} \cdot T_{n,i} \cdot E_{i,k}\right)$
+\end{thm}
+\begin{proof}
+We aim to find the number of endofunctions on $n$ elements for which the length of the shortest cycle is exactly $k$. At the beginning of section 3.2, we showed that maximal subset $C$ of the domain $S$ of $f:S\to S$ such that $\left.f\right|_C$ was bijective was the union of the vertex sets of all the cycles in the functional graph of $f$. This means that the smallest cycle present in $f$ is also present in the permutation $\left.f\right|_C$.
+
+If the smallest cycle of $f$ has length $k$, then the range of $f$ must tend to a size no smaller than $k$ as it is iterated, because the elements of the $k$-cycle are just permuted, so there are always $k$ of them. We will consider the range tending to each size from $k$ to $n$ separately. Say the range tends to some size $i$ ($k\leq i\leq n$). There are then $T_{n,i}$ such endofunctions. Recall however that in our derivation for the closed form for $T_{n,i}$, we multiplied by $i!$ to account for the bijections between the $i$ elements in the range. In this case, we only care about the structure of the functional graph outside of the $i$ elements the restriction of $f$ to which is a permutation. So we divide by $i!$. Then, instead of considering all permutations on those $i$ elements (as multiplying by $i$ previously did), we only consider those permutations for which the length of the smallest cycle is exactly $k$. This is given by $E_{i,k}$. Summing across all possible $i$, the number of endofunctions on $n$ elements for which the length of the shortest cycle is exactly $k$ is then given by
+\begin{equation}L_{n,k} = \sum_{i=k}^n \left(\frac{1}{i!} \cdot T_{n,i} \cdot E_{i,k}\right)\end{equation}
+\end{proof}
+
+\subsection{Asymptotic Ratios}
+
+Previously, we showed that the probability that a randomly chosen permutation on $n$ elements has no fixed points tends to $e^{-1}$ as $n\to \infty$. Now we aim to show a similar result for endofunctions.
+\begin{thm}
+The ratio of the number of endofunctions on $n$ elements with no fixed points to the total number of endofunctions on $n$ elements tends to $e^{-1}$ as $n\to\infty$.
+\end{thm}
+\begin{proof}
+The number of endofunctions on $n$ elements is $n^n$ because each of the $n$ elements has $n$ options for the element to which it is mapped. The number of endofunctions without a fixed point is $(n-1)^n$ because each of the $n$ elements can be mapped to any of the $n-1$ elements other than itself. So the ratio between them is given by
+\begin{equation}\label{eq2}
+\frac{(n-1)^n}{n^n} = \left(\frac{1}{1+\frac{1}{n-1}}\right)^n = \left(\left(1+\frac{1}{n-1}\right)^{n-1}\right)^{-1} \cdot \left(1+\frac{1}{n-1}\right)^{-1}
+\end{equation}
+A definition of Euler's constant is given by $\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e$. If we replace $n$ by $n-1$ and take the reciprocal, it follows that $\lim_{n\to\infty}((1+\frac{1}{n-1})^{n-1})^{-1} = e^{-1}$. It is also clear that $\lim_{n\to\infty}(1+\frac{1}{n-1})^{-1}=1$. Applying this all to the two factors in equation \eqref{eq2} yields the following
+\begin{equation}\begin{aligned}
+\lim_{n\to\infty} \frac{(n-1)^n}{n^n} &= \lim_{n\to\infty} \left(\left(1+\frac{1}{n-1}\right)^{n-1}\right)^{-1} \cdot \lim_{n\to\infty} \left(1+\frac{1}{n-1}\right)^{-1}\\
+&= e^{-1} \cdot 1= \frac{1}{e}
+\end{aligned}\end{equation}
+\end{proof}
+This not only shows that the probability of a function having no fixed point is independent of whether we impose a condition of bijectivity when $n$ is large, but also that $(1-\frac{1}{n})^n$ tends to the reciprocal of $(1+\frac{1}{n})^n$ as $n\to\infty$.
+
+The similarity of this result for endofunctions to the initial result for permutations suggests that maybe other asymptotic ratios between the number of endofunctions with a given minimum cycle length are also of the form $e^x$. We found a formula for $L_{n,k}$, which was the number of endofunctions on $n$ elements with the smallest cycle being of length $k$, but now we are interested in it being of length $k$ or greater. Our formula for $L$ can be adapted easily to give $M_{n,k}$, the number of endofunctions on $n$ elements with minimum cycle length $k$, as
+\begin{equation}M_{n,k} = \sum_{i=k}^n \left(\frac{1}{i!} \cdot T_{n,i} \cdot D_{i,k}\right)\end{equation}
+
+\begin{table}[]
+\caption{$M_{n,k}$, the number of endofunctions on $n$ elements with the length of the smallest cycle $\geq$ k.}
+
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & $k=1$ & $2$ & $3$ & $4$ & $5$ \\ \midrule
+\multicolumn{1}{r|}{$1$} & 1 &  &  &  &  \\
+\multicolumn{1}{r|}{$2$} & 4 & 1 &  &  &  \\
+\multicolumn{1}{r|}{$3$} & 27 & 8 & 2 &  &  \\
+\multicolumn{1}{r|}{$4$} & 256 & 81 & 30 & 6 &  \\
+\multicolumn{1}{r|}{$5$} & 3125 & 1024 & 444 & 144 & 24 \\
+\multicolumn{1}{r|}{$6$} & 46656 & 15625 & 7360 & 3000 & 840 \\
+\multicolumn{1}{r|}{$7$} & 823543 & 279936 & 138690 & 64560 & 23400 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+We consider the following ratios, which are potential generalisations of the original result for permutations: $\frac{M_{n,k}}{M_{n,1}}=\frac{M_{n,k}}{n^n}$, $\frac{L_{n,k}}{L_{n,1}}$ and $\frac{L_{n,k}}{n^n}$, all at $n=25$ (as far as we can calculate in reasonable time). 
+
+\begin{table}[H]
+\begin{tabular}{@{}c|lllll@{}}
+\toprule
+\multicolumn{1}{r}{n} & $M_{n,1}/M_{n,1}$ & $M_{n,2}/M_{n,1}$ & $M_{n,3}/M_{n,1}$ & $M_{n,4}/M_{n,1}$ & $M_{n,5}/M_{n,1}$ \\ \midrule
+25 & 1.00000000000 & 0.36039671685 & 0.20925881317 & 0.13950512530 & 0.09738241815 \\ \bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{@{}c|lllll@{}}
+\toprule
+\multicolumn{1}{r}{n} & $L_{n,1}/L_{n,1}$ & $L_{n,2}/L_{n,1}$ & $L_{n,3}/L_{n,1}$ & $L_{n,4}/L_{n,1}$ & $L_{n,5}/L_{n,1}$ \\ \midrule
+25 & 1.00000000000 & 0.23629944947 & 0.10905773892 & 0.06585755303 & 0.04579138091 \\ \bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{@{}c|lllll@{}}
+\toprule
+\multicolumn{1}{r}{n} & $L_{n,1}/n^n$ & $L_{n,2}/n^n$ & $L_{n,3}/n^n$ & $L_{n,4}/n^n$ & $L_{n,5}/n^n$ \\ \midrule
+25 & 0.63960328314 & 0.15113790368 & 0.06975368786 & 0.04212270714 & 0.02928831757 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+By plotting a graph for different $n$, we see that all three of these ratios seem to converge to some fixed asymptotic ratio. However, the previous method of taking the natural logarithm and then using continued fractions to find the simplest rational approximation does not seem to be fruitful this time. Perhaps it is because we must calculate the ratios for a larger value of $n$.
+
+\subsection{One more result}
+
+\begin{thm}
+The ratio of the number of endofunctions on $n$ elements with no invariant set of one or two elements  to the number of endofunctions without fixed points on $n$ elements tends to $e^{-\frac{1}{2}}$ as $n\to\infty$.
+\end{thm}
+
+Here we prove this by the Inclusion-Exclusion Principle.
+
+The total number of endofunctions on $n$ elements without fixed point is $(n-1)^n$. We want to exclude functions that swap two elements. There are $\binom{n}{2}$ ways to choose the swapping pair and the remaining $(n-2)$ elements can be mapped $(n-1)^{n-2}$ different ways without fixedpoints. Hence the first version of our formula is $(n-1)^n-(n-1)^{n-2}\binom{n}{2}$.
+
+We have double counted those functions that have two swaps. There are $3\binom{n}{4}$ ways to choose the two pairs and the remaining $(n-4)$ elements can have $(n-1)^{n-4}$ functions without fixed points. Hence the second version of our formula is 
+$(n-1)^n-\binom{n}{2}(n-1)^{n-2}+3\binom{n}{4}(n-1)^{n-4}$.
+The functions that have $3$ swapping pairs were counted $3$ times and taken away in the first formula then added back $3$ times in the second formula hence those must take away. Their number is $5\times 3\binom{n}{6}(n-1)^{n-6}$ because in the $6$ chosen number the first can have $5$ pairs, in the remaining $4$ the first can have $3$ pairs.
+It can be written as $$\frac{5\times 3}{6!}(n)_6(n-1)^{n-6}=\frac{\left(\frac{1}{2}\right)^3}{3!}(n)_6(n-1)^{n-6}$$
+Hence the general formula is
+\begin{equation}\frac{M_{n,3}}{M_{n,2}} = \sum_{i=0}^{\lfloor\frac{n}{2}\rfloor} \frac{\left(-\frac{1}{2}\right)^i}{i!}\frac{(n)_i}{(n-1)^i}.\end{equation}
+
+This is a Leibnitz-type series (the terms have alternate signs and strictly decreasing modulus) hence for any $0\leq k<\lfloor\frac{n}{2}\rfloor$ the value of 
+$\frac{M_{n,3}}{M_{n,2}}$ is between  
+$\sum_{i=0}^{k} \frac{\left(-\frac{1}{2}\right)^i}{i!}\frac{(n)_6}{(n-1)^6}$ and $\sum_{i=0}^{k+1} \frac{\left(-\frac{1}{2}\right)^i}{i!}\frac{(n)_i}{(n-1)^i}$.
+If $k$ is fixed and $n$ tends to infinity, then the terms $\frac{(n)_i}{(n-1)^i}$ tend to $1$ hence for large $n$ and fixed $k$  either
+$$\sum_{i=0}^{k} \frac{\left(-\frac{1}{2}\right)^i}{i!}\leq \frac{M_{n,3}}{M_{n,2}}\leq \sum_{i=0}^{k+1} \frac{\left(-\frac{1}{2}\right)^i}{i!}$$
+or the inequalities stand oppositely depending on the parity of $k$. This proves that 
+$$\lim_{n\rightarrow\infty}\frac{M_{n,3}}{M_{n,2}}=\lim_{k\rightarrow\infty}\sum_{i=0}^{k} \frac{\left(-\frac{1}{2}\right)^i}{i!}=e^{-\frac{1}{2}}.$$
+
+
+\printbibliography
+
+\end{document}
